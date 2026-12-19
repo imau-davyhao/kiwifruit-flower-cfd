@@ -1,25 +1,44 @@
-# Kiwifruit flower CFD simulation
+# Kiwifruit flower models and fluid–structure interaction example
 
-**Wei Hao (郝伟)** · [Release v1.0.0](https://github.com/imau-davyhao/kiwifruit-flower-cfd/releases/tag/v1.0.0) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+**Wei Hao (郝伟)** · [Download v1.1.0](https://github.com/imau-davyhao/kiwifruit-flower-cfd/releases/tag/v1.1.0) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
-[Download kiwi-sim.sim (80.1 MiB)](https://github.com/imau-davyhao/kiwifruit-flower-cfd/releases/download/v1.0.0/kiwi-sim.sim)
+Use the simplified case to explore how airflow interacts with a flower. The three detailed Siemens NX models provide separate geometries for studying the effect of flower form.
 
-This release provides one Simcenter STAR-CCM+ case for studying particle transport and deposition on a kiwifruit flower. The file is attached to the release. Cloning the repository or downloading the source ZIP retrieves the documentation and checksum only.
+| File | Contents | Suggested hardware |
+| --- | --- | --- |
+| [kiwi-sim.sim](https://github.com/imau-davyhao/kiwifruit-flower-cfd/releases/download/v1.1.0/kiwi-sim.sim) | Idealized fluid–structure interaction (FSI) example in Simcenter STAR-CCM+ | Home desktop for an initial run |
+| [kiwifruit-flower-half-open.prt](https://github.com/imau-davyhao/kiwifruit-flower-cfd/releases/download/v1.1.0/kiwifruit-flower-half-open.prt) | Half-open flower · 半开型 | Engineering workstation or HPC system for simulation |
+| [kiwifruit-flower-fully-open.prt](https://github.com/imau-davyhao/kiwifruit-flower-cfd/releases/download/v1.1.0/kiwifruit-flower-fully-open.prt) | Fully open flower · 全开型 | Engineering workstation or HPC system for simulation |
+| [kiwifruit-flower-recurved.prt](https://github.com/imau-davyhao/kiwifruit-flower-cfd/releases/download/v1.1.0/kiwifruit-flower-recurved.prt) | Flower with recurved petals · 反卷型 | Engineering workstation or HPC system for simulation |
 
-## Inspect the case
+Download the model files from **Releases → Assets**. The source ZIP and Git clone contain the documentation and [checksums](SHA256SUMS). Compare each file's SHA-256 digest with the entry for that release.
 
-1. Download `kiwi-sim.sim` and compare the SHA-256 digest with [SHA256SUMS](SHA256SUMS). The original file is 84,008,181 bytes.
-2. Open a working copy in Simcenter STAR-CCM+. The file records version 2210, build 17.06.007 (Windows, double precision). A compatible installation and license are required.
-3. Inspect the geometry, region boundaries, Lagrangian phase (`keli`) and injector (`Injector 1`). Some object names are in Chinese, including 花瓣 (petal), 花柱 (style), 花心 (flower center) and 花杆 (flower stalk).
+## Start with the simplified case
 
-The stored iteration counter is zero. This single case documents a model setup. It does not establish that all flower forms, orientations, inlet velocities or converged solutions are present. Check the boundary assignments and injection settings before running a new case. The software and experimental records are outside this release.
+Open a copy of `kiwi-sim.sim` in a compatible, licensed installation of Simcenter STAR-CCM+. The recorded version is 2210 (build 17.06.007). This idealized FSI case is designed for an initial simulation on a home computer. The saved iteration counter is zero. Runtime and memory use depend on the mesh, time step, solver settings and hardware. No minimum hardware specification or benchmark is provided.
 
-## Citation and reuse
+Inspect the fluid region, the structural material properties, the supports and the fluid–solid interfaces. The model includes labels for petals (花瓣), styles (花柱), the flower center (花心) and the flower stalk (花杆). Inspect the mesh motion and the time step before starting a short test run.
 
-Hao, Wei. *Kiwifruit flower CFD simulation*, v1.0.0. [GitHub release](https://github.com/imau-davyhao/kiwifruit-flower-cfd/releases/tag/v1.0.0).
+## Use the detailed geometries
 
-The author-provided simulation file is distributed under [Creative Commons Attribution–NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/). Credit Wei Hao, link to the release and the license, and indicate any changes.
+The three `.prt` files are native Siemens NX geometries with NX 12.0.0.27 recorded in the files. Each is a starting point for a new simulation. Only the download names were translated. Internal labels may be in Chinese.
+
+1. Open a copy of the selected part in NX. Check its units, orientation, geometry and gaps between adjacent organs. Import the geometry into a compatible simulation environment.
+2. Use the simplified case as a workflow reference. Rebuild the fluid domain, identify the individual solid regions and reassign their interfaces, material properties, supports and flow boundaries for this geometry.
+3. Generate a new mesh and check narrow gaps, surface assignments and mesh quality. Test the setup with a short run, then assess mesh and time-step sensitivity before comparing flower forms.
+
+For the detailed geometries, the author recommends a dedicated workstation or an HPC system to accommodate larger meshes and coupled calculations. The CAD files have no precomputed solver results. The example is separate from the rigid-wall particle-deposition calculations described in the associated study. This release does not provide a complete set of solved cases for the study.
+
+## Citation and license
+
+Hao, Wei. *Kiwifruit flower models and fluid–structure interaction example*. Version 1.1.0. [GitHub release](https://github.com/imau-davyhao/kiwifruit-flower-cfd/releases/tag/v1.1.0).
+
+The simulation case, three CAD models and documentation are available under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Credit Wei Hao, link to the release and license, and indicate any changes when sharing. The software is separately licensed.
 
 ## 中文说明
 
-[下载仿真文件](https://github.com/imau-davyhao/kiwifruit-flower-cfd/releases/download/v1.0.0/kiwi-sim.sim)。本版本公开一份猕猴桃花朵喷雾颗粒输运与沉积的 STAR-CCM+ 工程。请在发行页面的附件中下载原文件，核对校验值后用兼容版本打开副本。工程记录的保存版本为 2210（17.06.007），迭代计数为 0。该文件用于查阅模型设置，未核实是否可复现论文的全部工况。非商业使用及修改请遵守 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)，注明作者郝伟、版本、来源及修改情况。
+[下载 v1.1.0 的全部模型文件](https://github.com/imau-davyhao/kiwifruit-flower-cfd/releases/tag/v1.1.0)。建议先在家用电脑上用简化的流固耦合算例 `kiwi-sim.sim` 熟悉建模与求解流程。该工程保存时的迭代计数为 0。运行所需的时间和内存取决于网格、时间步长及硬件配置。
+
+三份 NX 几何模型分别对应半开型、全开型及花瓣反卷型。开展精细模拟时，可参照简化算例，针对各花型重新建立流体域、划分网格、指定材料和约束，并检查流固交界面。建议使用工程工作站或高性能计算平台。详细几何文件不含求解结果。简化算例用于演示流固耦合流程，论文中的颗粒沉积比较采用刚性壁面条件。
+
+使用时请署名郝伟，注明版本、来源及修改情况，并遵守 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 许可。
